@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KIN-MARKET</title>
+
+<style>
+
+/* STYLE GENERAL */
+
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f2f2f2;
+}
+
+/* HEADER */
+
+header{
+    background:blue;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* FORMULAIRE */
+
+.formulaire{
+    background:white;
+    width:80%;
+    margin:20px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.formulaire h2{
+    color:blue;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:15px;
+}
+
+button{
+    background:blue;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:darkblue;
+}
+
+/* PRODUITS */
+
+#listeProduits{
+    width:80%;
+    margin:auto;
+}
+
+.produit{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+
+.produit h3{
+    color:blue;
+}
+
+.prix{
+    color:green;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+    .formulaire,
+    #listeProduits{
+        width:95%;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>KIN-MARKET</h1>
+
+    <p>Comparateur simple des prix à Kinshasa</p>
+
+</header>
+
+<!-- FORMULAIRE -->
+
+<div class="formulaire">
+
+    <h2>Ajouter un produit</h2>
+
+    <input type="text" id="nom" placeholder="Nom du produit">
+
+    <input type="text" id="marche" placeholder="Nom du marché">
+
+    <input type="number" id="prix" placeholder="Prix en FC">
+
+    <button onclick="ajouterProduit()">
+        Ajouter
+    </button>
+
+</div>
+
+<!-- LISTE PRODUITS -->
+
+<div id="listeProduits">
+
+</div>
+
+<script>
+
+/* BASE LOCALE */
+
+let produits = JSON.parse(localStorage.getItem("kinmarket"));
+
+/* SI AUCUNE DONNEE */
+
+if(produits == null){
+
+    produits = [
+
+        {
+            nom:"Riz 25kg",
+            marche:"Marché Central",
+            prix:"63500 FC"
+        },
+
+        {
+            nom:"Huile 5L",
+            marche:"Liberté",
+            prix:"17500 FC"
+        }
+
+    ];
+
+    localStorage.setItem(
+        "kinmarket",
+        JSON.stringify(produits)
+    );
+
+}
+
+/* AFFICHER PRODUITS */
+
+function afficherProduits(){
+
+    let liste = document.getElementById("listeProduits");
+
+    liste.innerHTML = "";
+
+    for(let i = 0; i < produits.length; i++){
+
+        liste.innerHTML += `
+
+        <div class="produit">
+
+            <h3>${produits[i].nom}</h3>
+
+            <p>
+                Marché :
+                ${produits[i].marche}
+            </p>
+
+            <p class="prix">
+                Prix :
+                ${produits[i].prix}
+            </p>
+
+        </div>
+
+        `;
+    }
+
+}
+
+/* AJOUT PRODUIT */
+
+function ajouterProduit(){
+
+    let nom = document.getElementById("nom").value;
+
+    let marche = document.getElementById("marche").value;
+
+    let prix = document.getElementById("prix").value;
+
+    /* VERIFICATION */
+
+    if(nom == "" || marche == "" || prix == ""){
+
+        alert("Veuillez remplir tous les champs");
+
+        return;
+    }
+
+    /* NOUVEAU PRODUIT */
+
+    let nouveauProduit = {
+
+        nom: nom,
+        marche: marche,
+        prix: prix + " FC"
+
+    };
+
+    /* AJOUT TABLEAU */
+
+    produits.push(nouveauProduit);
+
+    /* SAUVEGARDE LOCALE */
+
+    localStorage.setItem(
+        "kinmarket",
+        JSON.stringify(produits)
+    );
+
+    /* AFFICHAGE */
+
+    afficherProduits();
+
+    /* VIDER FORMULAIRE */
+
+    document.getElementById("nom").value = "";
+
+    document.getElementById("marche").value = "";
+
+    document.getElementById("prix").value = "";
+
+}
+
+/* AFFICHAGE INITIAL */
+
+afficherProduits();
+
+</script>
+
+</body>
+</html>
